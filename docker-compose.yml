@@ -1,0 +1,31 @@
+services:
+  humantext:
+    build: .
+    image: humantext:latest
+    container_name: humantext
+    ports:
+      - "8000:8000"
+    environment:
+      DATA_DIR: /data
+      DATABASE_PATH: /data/humantext.db
+      HF_HOME: /models
+      HOST: 0.0.0.0
+      PORT: "8000"
+      SESSION_DAYS: "7"
+      # Set COOKIE_SECURE=1 when serving through HTTPS.
+      COOKIE_SECURE: "0"
+      # Set DEMO_ENABLED=0 for a private deployment.
+      DEMO_ENABLED: "1"
+      ENABLE_NEURAL_DETECTOR: "1"
+      ENABLE_EMBEDDINGS: "1"
+      ENABLE_LANGUAGETOOL: "1"
+      ENABLE_WIKI_CHECK: "1"
+      RATE_LIMIT_ENABLED: "1"
+    volumes:
+      - humantext-data:/data
+      - humantext-models:/models
+    restart: unless-stopped
+
+volumes:
+  humantext-data:
+  humantext-models:
